@@ -69,13 +69,13 @@ def list_boards():
 def update_board(board_id, title, content):
     ""
     record = {
-        "id": board_id,
         "title": title,
         "content": content
     }
     try:
-        board = get_client().table("board").update(record).execute().data[0]
+        board = get_client().table("board").update(record).eq("id",board_id).execute().data[0]
     except:
+        print("오류")
         raise Exception("수정시 오류")
     return board
 
@@ -83,7 +83,7 @@ def update_board(board_id, title, content):
 def delete_board(board_id):
     ""
     try:
-        board = get_client().table("board").delete(board_id).execute().data
+        board = get_client().table("board").delete().eq("id",board_id).execute().data
     except:
         raise Exception("삭제시 오류")
     return board[0]
