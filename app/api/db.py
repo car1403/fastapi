@@ -43,7 +43,7 @@ def get_board(board_id):
     return board
 
 def create_board(title, content):
-    ""
+    """ Title과 Content를 입력 하면 DB에 저장 됩니다. """
     record = {
         "id": get_date_key(),
         "title": title,

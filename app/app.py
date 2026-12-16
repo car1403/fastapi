@@ -1,4 +1,6 @@
 from app.model.board import Board
+# from app.api.db import *
+import app.api.db as db
 
 from fastapi import FastAPI
 
@@ -16,12 +18,15 @@ def board_get(id: str):
 @app.get("/board/getall")
 def board_getall():
     """ Board 전체 조회 """
-    return {"status":"ok"}
+    # [{},{}]
+    result = db.list_boards()
+    return result
 
 @app.post("/board/create")
 def board_create(board: Board):
     """ Board 신규 등록  """
-    return {"status":"ok"}
+    result = db.create_board(board.title, board.content)
+    return result
 
 @app.delete("/board/delete/{id}")
 def board_delete(id: str):
