@@ -1,4 +1,4 @@
-from uuid import UUID
+from app.model.board import Board
 
 from fastapi import FastAPI
 
@@ -18,7 +18,17 @@ def board_getall():
     """ Board 전체 조회 """
     return {"status":"ok"}
 
-@app.get("/board/create")
-def board_create():
+@app.post("/board/create")
+def board_create(board: Board):
     """ Board 신규 등록  """
+    return {"status":"ok"}
+
+@app.delete("/board/delete/{id}")
+def board_delete(id: str):
+    """ Board 삭제  """
+    return {"status":"ok"}
+
+@app.put("/board/update/{id}")
+def board_update(id: str, board: Board):
+    """ Board 수정  """
     return {"status":"ok"}
